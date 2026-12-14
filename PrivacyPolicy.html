@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy Policy — Chess Visualization (iOS)</title>
+<title>Privacy Policy ‚Äî Chess Visualization (iOS)</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -60,17 +60,19 @@
 </head>
 <body>
 
-<h1>Privacy Policy — Chess Visualization (iOS)</h1>
-<p class="meta">Effective date: <strong>July 06, 2026</strong></p>
+<h1>Privacy Policy ‚Äî Chess Visualization (iOS)</h1>
+<p class="meta">Effective date: <strong>December 13, 2026</strong></p>
 
-<p>Chess Visualization (&ldquo;the app&rdquo;) is developed by <strong>Oliver Werther</strong> (&ldquo;we,&rdquo; &ldquo;us&rdquo;). This policy explains what happens with your data when you use the app. In plain terms: we don't collect anything on our servers, because we don't have any.</p>
+<p>Chess Visualization (&ldquo;the app&rdquo;) is developed by <strong>Oliver Werther</strong> (&ldquo;we,&rdquo; &ldquo;us&rdquo;). This policy explains what happens with your data when you use the app. In plain terms: the app has no accounts, no analytics and no advertising, and we do not collect personal data about you.</p>
 
 <div class="summary">
   <strong>Summary</strong>
   <ul>
-    <li>We collect <strong>no personal data</strong> on our own servers. We don't operate any.</li>
+    <li>We collect <strong>no personal data</strong> through the app. There is no account and no sign-up.</li>
     <li>Your practice progress, statistics, and profile sync across <em>your</em> Apple devices via <strong>Apple iCloud</strong>. We can't see it.</li>
-    <li>When you enter a Chess.com, Lichess, FIDE, or US Chess username or ID, the app queries those public APIs directly from your device to fetch your rating. We are not in the middle.</li>
+    <li>Ratings, player searches and tournament results come straight from Chess.com, Lichess, FIDE and US Chess to your device. We are not in the middle.</li>
+    <li>The optional endgame tables are downloaded from a file server we run through <strong>Cloudflare</strong>. The download carries nothing that identifies you beyond the IP address every internet request has.</li>
+    <li>If you choose to <strong>email us</strong>, we receive what you send.</li>
     <li>Subscription payments are processed entirely by <strong>Apple</strong>. We never see your payment method.</li>
     <li>We use <strong>no</strong> analytics, crash reporting, advertising, or third-party tracking SDKs.</li>
     <li>The app does <strong>not</strong> access your camera, microphone, location, contacts, photos, or health data.</li>
@@ -78,52 +80,77 @@
 </div>
 
 <h2>1. Data stored on your device</h2>
-<p>Puzzle progress, settings, and preferences are stored locally on your device. This information does not leave your device except to sync via iCloud (see next section) or to fetch a rating you asked for (Section 3).</p>
+<p>Puzzle progress, settings, and preferences are stored locally on your device. This information does not leave your device except to sync via iCloud (Section 2) or as part of a request you can read about in Sections 3 to 6.</p>
+<p>Endgame tables you download (Section 5) are stored on your device only. They are not included in iCloud backups.</p>
 
 <h2>2. iCloud sync (CloudKit)</h2>
 <p>If you are signed into iCloud, the app uses Apple's CloudKit service to sync the following across your Apple devices:</p>
 <ul>
   <li>Player profile you entered (name, country, chess federation IDs, online usernames)</li>
-  <li>Practice statistics, favorites, mistakes list, training streaks</li>
-  <li>Rating history you have saved</li>
+  <li>Practice statistics, badges, favorites, mistakes list, training streaks</li>
+  <li>Rating history and tournament results you have saved, and the list of players you follow</li>
+  <li>Some app settings, so that your devices look the same</li>
 </ul>
-<p>This data is stored in <strong>your</strong> iCloud account, not on our servers. Apple's <a href="https://www.apple.com/legal/privacy/">iCloud privacy terms</a> apply. You can disable syncing by turning off iCloud for the app in <em>iOS Settings → your Apple ID → iCloud → Apps Using iCloud</em>.</p>
+<p>This data is stored in <strong>your</strong> iCloud account, not on our servers. Apple's <a href="https://www.apple.com/legal/privacy/">iCloud privacy terms</a> apply. You can disable syncing by turning off iCloud for the app in <em>iOS Settings ‚Üí your Apple ID ‚Üí iCloud ‚Üí Apps Using iCloud</em>.</p>
 
-<h2>3. Third-party rating lookups</h2>
-<p>If you enter a public username or ID from any of the following services, the app makes a direct HTTPS request from your device to that service to display your rating:</p>
+<h2>3. Chess rating services</h2>
+<p>The app shows ratings, player search results, tournament results and lists of top-rated players. To do so it makes direct HTTPS requests from your device to the public services of:</p>
 <ul>
-  <li>Chess.com — <code>api.chess.com/pub/player/…</code></li>
-  <li>Lichess — <code>lichess.org/api/user/…</code></li>
-  <li>FIDE — <code>ratings.fide.com/profile/…</code></li>
-  <li>US Chess — <code>ratings-api.uschess.org/…</code></li>
+  <li>Chess.com ‚Äî <code>api.chess.com</code></li>
+  <li>Lichess ‚Äî <code>lichess.org</code></li>
+  <li>FIDE ‚Äî <code>ratings.fide.com</code></li>
+  <li>US Chess ‚Äî <code>ratings-api.uschess.org</code></li>
 </ul>
-<p>These requests go from your device to those public APIs. We do not receive, log, or store the request or the response. Each service has its own privacy policy governing that lookup.</p>
+<p>Most of these requests happen because you asked for something: you entered a username or ID, searched for a player by name, followed a player, or opened a tournament history. Such a request contains the username, ID or name in question. For your own profile and for players you follow, the app repeats the request from time to time to keep the ratings current.</p>
+<p>One kind of request is made without your asking: to show the lists of the world's top-rated players on the Home screen, the app fetches FIDE's public top lists, at most once a day. That request contains nothing about you.</p>
+<p>All of these requests go from your device to those services. We do not receive, log, or store the request or the response. Like every internet request they reveal your IP address to the service contacted, and each service has its own privacy policy governing that.</p>
 
-<h2>4. Push notifications</h2>
+<h2>4. Update check</h2>
+<p>To tell you when a newer version is available, the app asks Apple's public App Store lookup service (<code>itunes.apple.com</code>) for the app's current version number. The request contains the app's App Store ID and nothing about you.</p>
+
+<h2>5. Endgame table downloads</h2>
+<p>Subscribers can download a set of chess endgame tables (about 1 GB) inside the app. The files are served from <code>syzygy.chessviz.net</code>, a file server we operate through <strong>Cloudflare</strong>.</p>
+<ul>
+  <li>A download request contains the name of the table file and an access key that is identical for every copy of the app. It contains no account, no name, no device identifier and nothing about your subscription.</li>
+  <li>As with any download, Cloudflare processes your IP address in order to deliver the files, and applies its own <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a> to that.</li>
+  <li>We look only at overall download figures, such as how much data was served. We make no attempt to identify anyone from them.</li>
+</ul>
+<p>The download happens only if you start it. The files are public chess data; nothing is uploaded from your device.</p>
+
+<h2>6. Email you send us</h2>
+<p>The app never sends email by itself. If you tap a button that prepares an email to us (for example <em>Tell Us by Email</em> on the endgame tables page) or write to our support address, your mail app opens with a draft that you can read, change and decide whether to send. If you send it, we receive:</p>
+<ul>
+  <li>your email address and whatever you wrote;</li>
+  <li>for a prepared draft, the technical details shown in it: app and engine version, device model, chip, memory, storage and iOS version.</li>
+</ul>
+<p>We use such emails only to answer you and to decide which features to build. We do not add you to any mailing list. You can ask us to delete your emails at any time (Section 10).</p>
+
+<h2>7. Push notifications</h2>
 <p>The app is registered to receive silent CloudKit notifications used to trigger background iCloud syncing. These do not display any user-facing message. We do not send marketing or promotional push notifications.</p>
 
-<h2>5. Subscriptions and payments</h2>
-<p>If you subscribe to Chess Vizualization Pro, the transaction is processed entirely by <strong>Apple</strong> through the App Store. We never receive your name, address, or payment method. We receive from Apple only whether an active subscription exists for the current device &mdash; that is what unlocks unlimited puzzle access.</p>
-<p>Subscription price, duration, and auto-renewal terms are shown before purchase in the App Store's standard confirmation sheet. To manage or cancel, use <em>iOS Settings → your Apple ID → Subscriptions</em>.</p>
+<h2>8. Subscriptions and payments</h2>
+<p>If you subscribe to Premium, the transaction is processed entirely by <strong>Apple</strong> through the App Store. We never receive your name, address, or payment method. The app learns from Apple only whether an active subscription exists for the current device &mdash; that is what unlocks unlimited puzzles and the endgame table download. This check happens on your device; it is not reported to us.</p>
+<p>Subscription price, duration, and auto-renewal terms are shown before purchase in the App Store's standard confirmation sheet. To manage or cancel, use <em>iOS Settings ‚Üí your Apple ID ‚Üí Subscriptions</em>.</p>
 
-<h2>6. Players of all ages</h2>
-<p>Chess is played across every age group, and Chess Vizualization is designed to be used by players of any age, including young children learning the game with a coach or parent. Because the app does not collect personal data on any server we operate, and because all optional profile information (name, federation IDs, online usernames) stays in the user's own iCloud account or on their device, no personal information from a young player is ever transmitted to us. Parents and guardians of children under 13 who use a shared or child-owned Apple ID can manage what the app can access through iOS <strong>Screen Time</strong> and Apple <strong>Family Sharing</strong> controls.</p>
+<h2>9. Players of all ages</h2>
+<p>Chess is played across every age group, and Chess Visualization is designed to be used by players of any age, including young children learning the game with a coach or parent. The app does not collect personal data, and all optional profile information (name, federation IDs, online usernames) stays in the user's own iCloud account or on their device, so using the app transmits no personal information from a young player to us. Email is the one exception (Section 6): a child should ask a parent or guardian before writing to us. Parents and guardians of children under 13 who use a shared or child-owned Apple ID can manage what the app can access through iOS <strong>Screen Time</strong> and Apple <strong>Family Sharing</strong> controls.</p>
 
-<h2>7. Your rights</h2>
-<p>Because we do not hold your data on any server, there is nothing for us to export or delete on your behalf. To remove all data the app has stored:</p>
+<h2>10. Your rights</h2>
+<p>The app gives us no data about you, so in general there is nothing for us to export or delete on your behalf. To remove the data the app has stored:</p>
 <ul>
-  <li>Delete the app to remove local data on that device.</li>
-  <li>Turn off iCloud for Chess Vizualization in iOS Settings to remove synced data from your iCloud account.</li>
+  <li>Delete the app to remove local data on that device, including downloaded endgame tables.</li>
+  <li>Turn off iCloud for Chess Visualization in iOS Settings to remove synced data from your iCloud account.</li>
 </ul>
+<p>If you have emailed us, write to the address in Section 12 and we will delete your emails or send you a copy of them.</p>
 
-<h2>8. Changes to this policy</h2>
-<p>If we materially change this policy, we will update the Effective date above and, when the change is significant, surface a notice inside the app on the next launch.</p>
+<h2>11. Changes to this policy</h2>
+<p>If we materially change this policy, we will update the Effective date above. The current version is always available at the address linked from the app and from its App Store page.</p>
 
-<h2>9. Contact</h2>
+<h2>12. Contact</h2>
 <p>Questions about this policy? Email <a href="mailto:support@werther.us">support@werther.us</a>.</p>
 
 <hr>
-<p class="meta">Chess Vizualization is developed by Oliver Werther. All product names and trademarks referenced are property of their respective owners.</p>
+<p class="meta">Chess Visualization is developed by Oliver Werther. All product names and trademarks referenced are property of their respective owners.</p>
 
 </body>
 </html>
